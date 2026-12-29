@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RentBasket Ku</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">RentBasket</p>
+      <h1>Ku</h1>
+      <p class="lede">Personal WhatsApp agent. Call Ku about a rented appliance or furniture item.</p>
+    </header>
+
+    <section class="panel">
+      <label>Your WhatsApp number
+        <input id="phone" inputmode="tel" placeholder="98XXXXXXXX" />
+      </label>
+      <label>Name
+        <input id="name" placeholder="Name" />
+      </label>
+      <button id="start" type="button">Start call</button>
+      <p id="voiceState" class="hint"></p>
+    </section>
+
+    <section class="panel" id="callPanel" hidden>
+      <ol id="transcript"></ol>
+      <form id="textForm">
+        <input id="text" autocomplete="off" placeholder="Type what you would say" />
+        <button type="submit">Send</button>
+      </form>
+      <div class="actions">
+        <button id="talk" type="button">Hold to speak</button>
+        <button id="end" type="button">End call</button>
+      </div>
+      <pre id="summary" hidden></pre>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

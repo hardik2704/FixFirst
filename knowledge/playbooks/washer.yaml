@@ -1,0 +1,142 @@
+# Washing machine (Whirlpool only): RentBasket Service Knowledge Base v1, WM-01 to WM-05.
+# ACTION = TICKET issues get a ticket at once; WM-01 (inlet valve filter blocked) is the KB's self-fix, which
+# starts with "are you near the machine?" (if not, the steps go on WhatsApp, template T2). An issue the KB
+# doesn't list goes to a person. Safety is caught on every turn by the hazard screen.
+# The spoken wording still needs RentBasket's sign-off.
+id: washer_problem
+appliance: washer
+title: {en: "Washing machine problem (RentBasket KB WM-01 to WM-05)", hi: "Washing machine की problem (RentBasket KB WM-01 से WM-05)"}
+status: draft-unreviewed
+reviewed_by: null
+entry: triage
+triage_node: triage
+nodes:
+  triage:
+    say:
+      en: "Please tell me a little about the problem. What's happening with the washing machine?"
+      hi: "Washing machine की problem थोड़ा बता दीजिए, क्या हो रहा है?"
+    outcomes:
+      not_filling: {next: wm01_near, label: "WM-01 Water not coming in (water not filling, paani nahi aa raha, machine mein paani nahi bhar raha)"}
+      pipe_broken: {next: esc_wm02, label: "WM-02 Inlet or outlet pipe broken (pipe toot gaya, pipe broken, pipe se paani nikal raha hai)"}
+      not_washing: {next: esc_wm03, label: "WM-03 Clothes not washed properly (kapde saaf nahi ho rahe, clothes still dirty)"}
+      stops_midway: {next: esc_wm04, label: "WM-04 Machine stops while running (beech mein band ho jaati hai, stops mid-cycle)"}
+      leak: {next: wm05_plug, label: "WM-05 Water leaking from the machine (water leaking, machine se paani leak ho raha hai)"}
+      other: {next: esc_other, label: "Something else not listed here"}
+    sources: [rentbasket_kb]
+
+  # ---- WM-01 water not coming in: self-fix (the inlet valve filter is blocked) ----------
+  wm01_near:
+    say:
+      en: "This can often be fixed at home: it's usually a blocked filter where the water pipe joins the machine. I'll take you through it step by step. Are you near the machine right now?"
+      hi: "ये अक्सर घर पर ही ठीक हो जाता है: आमतौर पर machine में पानी का pipe जहाँ जुड़ता है, वहाँ की filter बंद होती है। मैं आपको step by step बताती हूँ। क्या आप अभी machine के पास हैं?"
+    outcomes:
+      near: {next: wm01_off, label: "Yes, near the machine now"}
+      going: {next: wm01_wait, label: "Going to it now or in a minute or two ('जाता हूँ', 'दो मिनट में जाता हूँ', 'ruko jaata hoon')"}
+      not_near: {next: steps_on_whatsapp, label: "Not near it and won't go for a while (later today, tomorrow), or would rather do it later"}
+    sources: [rentbasket_kb]
+
+  # Live call 30 Oct: "दो मिनट में चला जाता हूँ" — wait for the caller, or send the steps if they'd rather.
+  wm01_wait:
+    say:
+      en: "Okay, tell me once you're at the machine. Or if you prefer, I can send these steps on WhatsApp."
+      hi: "ठीक है, machine के पास पहुँच कर बता दीजिए। या आप चाहें तो मैं ये steps WhatsApp पर भेज देती हूँ।"
+    outcomes:
+      near: {next: wm01_off, label: "At the machine now, reached it ('पहुँच गया', 'आ गया')"}
+      whatsapp: {next: steps_on_whatsapp, label: "Wants the steps on WhatsApp instead, or will do it later"}
+    sources: [rentbasket_kb]
+
+  wm01_off:
+    say:
+      en: "First, please switch off the machine and close its water tap. Tell me when done."
+      hi: "पहले machine बंद कीजिए और उसका पानी का नल बंद कर दीजिए। हो जाए तो बताइए।"
+    outcomes:
+      done: {next: wm01_unscrew, label: "Machine off, tap closed"}
+      cant_do: {next: esc_wm01, label: "Can't do it"}
+    sources: [rentbasket_kb]
+
+  wm01_unscrew:
+    say:
+      en: "Now unscrew the inlet pipe from the back of the machine, the pipe that brings water from the tap. Tell me when it's off."
+      hi: "अब machine के पीछे से inlet pipe, यानी नल से पानी लाने वाला pipe, घुमा कर खोल दीजिए। खुल जाए तो बताइए।"
+    outcomes:
+      done: {next: wm01_filter, label: "Inlet pipe unscrewed"}
+      later: {next: steps_on_whatsapp, label: "Caller says they'll do it LATER / not now ('हो गया', 'done' or 'kar liya' is NOT later)"}
+      cant_do: {next: esc_wm01, label: "Can't unscrew it or reach it"}
+    sources: [rentbasket_kb]
+
+  wm01_filter:
+    say:
+      en: "Inside the inlet there's a small mesh filter. Please pull it out and clean it under running water. Tell me when it's clean."
+      hi: "Inlet के अंदर एक छोटी जाली वाली filter होती है। उसे बाहर निकालिए और बहते पानी में साफ़ कर लीजिए। साफ़ हो जाए तो बताइए।"
+    outcomes:
+      done: {next: wm01_refit, label: "Filter cleaned"}
+      later: {next: steps_on_whatsapp, label: "Caller says they'll do it LATER / not now ('हो गया', 'done' or 'kar liya' is NOT later)"}
+      cant_do: {next: esc_wm01, label: "Can't find it or take it out"}
+    sources: [rentbasket_kb]
+
+  wm01_refit:
+    say:
+      en: "Now fit the filter and the pipe back, open the tap, and start the machine. Is it working properly now? Is water coming in?"
+      hi: "अब filter और pipe वापस लगाइए, नल खोलिए, और machine चलाइए। क्या अब ठीक चल रहा है? पानी आ रहा है?"
+    outcomes:
+      fixed: {next: resolved, label: "Yes, water is coming in"}
+      not_fixed: {next: esc_wm01, label: "No, still no water"}
+      partly: {next: partial_wm01, label: "Water comes in now, but slowly or not properly"}
+      pipe_leaks: {next: esc_wm02, label: "The pipe leaks after fitting it back"}
+    sources: [rentbasket_kb]
+
+  # ---- WM-05 leaking: ticket, after the plug question ----------------------------------
+  wm05_plug:
+    say:
+      en: "Is the water near the plug or socket?"
+      hi: "क्या पानी plug या socket के पास है?"
+    outcomes:
+      near_plug: {hazard: water_electric, label: "Yes, near the plug or socket"}
+      not_near: {next: esc_wm05, label: "No, away from the plug"}
+    sources: [rentbasket_kb]
+
+  # ---- endings -----------------------------------------------------------------------
+  resolved:
+    kind: resolve
+    resolution: fixed_on_call
+    say:
+      en: "Great! I'm closing the ticket. We'll check with you on WhatsApp tomorrow."
+      hi: "बहुत बढ़िया! मैं ticket close कर रही हूँ। कल हम WhatsApp पर check करेंगे।"
+  steps_on_whatsapp:
+    kind: followup
+    followup_minutes: 1440
+    whatsapp: WM-01
+    say:
+      en: "I'm sending you these steps on WhatsApp. When it's done, just tap 'Yes' there."
+      hi: "मैं ये steps आपको WhatsApp पर भेज रही हूँ। काम हो जाए तो वहाँ 'Yes' दबा दीजिए।"
+
+  partial_wm01:
+    kind: escalate
+    partial: true
+    likely_cause: "WM-01 Water not coming in: inlet filter cleaned on the call, water comes in but slowly (RentBasket KB)"
+    technician_note: "Inlet filter already cleaned by the customer. Check the inlet valve and water pressure."
+  esc_wm01:
+    kind: escalate
+    likely_cause: "WM-01 Water not coming in: inlet valve filter blocked; self-fix not done or didn't help (RentBasket KB)"
+    technician_note: "Clean or replace the inlet filter; check the inlet valve."
+  esc_wm02:
+    kind: escalate
+    likely_cause: "WM-02 Inlet or outlet pipe broken (RentBasket KB: ticket)"
+    technician_note: "Carry inlet and outlet pipes for this Whirlpool model."
+  esc_wm03:
+    kind: escalate
+    likely_cause: "WM-03 Clothes not washed properly (RentBasket KB: ticket)"
+    technician_note: "Check agitator/drum movement, water level and drain."
+  esc_wm04:
+    kind: escalate
+    likely_cause: "WM-04 Machine stops while running (RentBasket KB: ticket)"
+    technician_note: "Check error history, lid lock, motor and power supply."
+  esc_wm05:
+    kind: escalate
+    likely_cause: "WM-05 Water leaking from the machine, not near the plug (RentBasket KB: ticket)"
+    technician_note: "Find the leak: hoses, seals, tub."
+  esc_other:
+    kind: escalate
+    handoff: true
+    likely_cause: "Washing machine issue not in the RentBasket KB (see the caller's words)"
+    technician_note: "Call the customer to understand the problem before the visit."

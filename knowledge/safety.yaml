@@ -1,0 +1,34 @@
+# Spoken only after a hazard match. Customer-facing name is Ku.
+priority: [fire, gas, injury, electrical, water_electric, stop_use]
+
+hazards:
+  fire:
+    words: [aag, fire, flames, aag lag, blast, धुआं nahi, आग]
+    say:
+      hi: "कृपया अभी उस कमरे से बाहर निकल जाइए। 112 पर, या fire brigade को 101 पर call कीजिए। मैं इसे urgent mark कर रही हूँ। RentBasket की Ku WhatsApp पर details भेजेगी।"
+      en: "Please leave that room now. Call 112, or the fire brigade on 101. I am marking this urgent. RentBasket's Ku will send the details on WhatsApp."
+  gas:
+    words: [gas leak, gas ki smell, gas smell, lpg, गैस की स्मेल, गैस लीक, cylinder leak]
+    say:
+      hi: "ये gas leak हो सकता है। कोई switch on या off मत कीजिए। Regulator बंद कीजिए, खिड़कियाँ खोलिए, और बाहर जाकर 1906 पर call कीजिए। RentBasket की Ku WhatsApp पर details भेजेगी।"
+      en: "This could be a gas leak. Do not switch anything on or off. Turn the regulator off, open the windows, go outside, and call 1906. RentBasket's Ku will send the details on WhatsApp."
+  injury:
+    words: [shock laga, current laga, behosh, unconscious, झटका लगा, करंट लगा]
+    say:
+      hi: "अगर वो इंसान अभी भी appliance को छू रहा हो, तो उन्हें मत छुइए। 112 पर ambulance के लिए call कीजिए। RentBasket की Ku WhatsApp पर details भेजेगी।"
+      en: "If the person may still be touching the appliance, do not touch them. Call 112 for an ambulance. RentBasket's Ku will send the details on WhatsApp."
+  electrical:
+    words: [spark, sparks, chingari, smoke, burning smell, jalan ki smell, धुआं, चिंगारी, जलने की smell, short circuit]
+    say:
+      hi: "कृपया appliance, plug या तार को हाथ मत लगाइए। अगर safely पहुँच सकें तो main switch बंद कीजिए। RentBasket की Ku WhatsApp पर details भेजेगी।"
+      en: "Please do not touch the appliance, plug, or wires. If you can reach the main switch safely, switch it off. RentBasket's Ku will send the details on WhatsApp."
+  water_electric:
+    words: [paani plug, water near plug, पानी plug, socket ke paas paani]
+    say:
+      hi: "पानी plug या socket के पास है, तो उसे मत छुइए। Main switch बंद कीजिए अगर safely पहुँच सकें। RentBasket की Ku WhatsApp पर details भेजेगी।"
+      en: "Water is near the plug or socket, so do not touch it. Switch off the mains if you can do that safely. RentBasket's Ku will send the details on WhatsApp."
+  stop_use:
+    words: [microwave spark, sparking]
+    say:
+      hi: "कृपया microwave इस्तेमाल मत कीजिए और उसे unplug मत छुइए अगर वो गरम या spark कर रहा है। RentBasket की Ku WhatsApp पर details भेजेगी।"
+      en: "Please stop using the microwave. Do not open it. RentBasket's Ku will send the details on WhatsApp."
